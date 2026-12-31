@@ -217,11 +217,11 @@ public final class ClientInit {
         com.electrifiedded.thaumcraft4.client.lib.ClientNotifications.install();
         // metals hidden from the tab while no other mod has the ingot still need their models
         ItemNugget nugget = (ItemNugget) ConfigItems.itemNugget;
-        String[] n = {"nuggetiron", "nuggetcopper", "nuggettin", "nuggetsilver", "nuggetlead"};
-        String[] c = {"clusteriron", "clustercopper", "clustertin", "clustersilver", "clusterlead"};
-        for (int i = 1; i < 5; i++) {
-            ArchaicItem.registerMetaTexture(nugget, i, Reference.MOD_ID + ":" + n[i]);
-            ArchaicItem.registerMetaTexture(nugget, 16 + i, Reference.MOD_ID + ":" + c[i]);
+        String[] n = {"nuggetcopper", "nuggettin", "nuggetsilver", "nuggetlead"};
+        String[] c = {"clustercopper", "clustertin", "clustersilver", "clusterlead"};
+        for (int i = 0; i < 4; i++) {
+            ArchaicItem.registerMetaTexture(nugget, 1 + i, Reference.MOD_ID + ":" + n[i]);
+            ArchaicItem.registerMetaTexture(nugget, 17 + i, Reference.MOD_ID + ":" + c[i]);
         }
         // vanilla-class blocks with generated JSON (tools/gen_models.py)
         for (net.minecraft.block.Block b : new net.minecraft.block.Block[]{ConfigBlocks.blockStairsArcaneStone, ConfigBlocks.blockStairsEldritch,

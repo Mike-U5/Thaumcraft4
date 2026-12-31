@@ -170,10 +170,15 @@ public final class ThaumcraftApi {
 
     private static final java.util.LinkedHashMap<Object, ItemStack> smeltingBonus = new java.util.LinkedHashMap<>();
 
-    /** TC4 addSmeltingBonus: key = ore dictionary name or ItemStack (smelted input); value = bonus stack (count 0 = chance table entry). */
+    /** TC4 addSmeltingBonus: key = ore dictionary name or ItemStack (smelted input); value = bonus stack; its count is ignored, the furnace rolls it.
+     *  TC4 registers count 0, which 1.12 treats as empty (getItem() = air, copy() = EMPTY), so the entry is stored with count 1. */
     public static void addSmeltingBonus(Object in, ItemStack out) {
-        if (missing(out) || (in instanceof ItemStack && missing(in))) return;
-        smeltingBonus.put(in instanceof ItemStack ? ((ItemStack) in).copy() : in, out.copy());
+        int count = out.getCount();
+        out.setCount(1);
+        ItemStack bonus = out.copy();
+        out.setCount(count);
+        if (missing(bonus) || (in instanceof ItemStack && missing(in))) return;
+        smeltingBonus.put(in instanceof ItemStack ? ((ItemStack) in).copy() : in, bonus);
     }
 
     public static java.util.Map<Object, ItemStack> getSmeltingBonuses() { return smeltingBonus; }

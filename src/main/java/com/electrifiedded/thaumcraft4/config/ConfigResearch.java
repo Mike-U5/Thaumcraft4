@@ -1702,7 +1702,7 @@ public class ConfigResearch {
       }
 
       new ResearchItem(
-            "TRANSIRON", "ALCHEMY", new AspectList().add(Aspect.METAL, 3).add(Aspect.EXCHANGE, 3), 0, 5, 1, new ItemStack(ResearchStacks.item("itemNugget"), 1, 0)
+            "TRANSIRON", "ALCHEMY", new AspectList().add(Aspect.METAL, 3).add(Aspect.EXCHANGE, 3), 0, 5, 1, new ItemStack(LegacyItems17.item("iron_nugget"))
          )
          .setPages(new ResearchPage("tc.research_page.TRANSIRON.1"), new ResearchPage((CrucibleRecipe)recipes.get("TransIron")))
          .setConcealed()

@@ -34,6 +34,8 @@ sub(r'ConfigBlocks\.([a-z]\w*)', r'ResearchStacks.block("\1")')
 assert not re.search(r'Config(Items|Blocks)\.', body), re.findall(r'Config(?:Items|Blocks)\.\w+', body)
 sub(r'(?<![A-Za-z.])Blocks\.([a-z_0-9]+)\b', r'LegacyItems17.block("\1")')
 sub(r'(?<![A-Za-z.])Items\.([a-z_0-9]+)\b', r'LegacyItems17.item("\1")')
+# TC4 iron nugget (itemNugget meta 0) -> vanilla iron nugget
+sub(r'ResearchStacks\.item\("itemNugget"\), 1, 0\)', 'LegacyItems17.item("iron_nugget"))')
 sub(r'new ResourceLocation\("thaumcraft", ', 'new ResourceLocation("thaumcraft4", ')
 hdr = '''package com.electrifiedded.thaumcraft4.config;
 

@@ -12,7 +12,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.oredict.OreDictionary;
 
 /**
- * TC4 ItemNugget: nuggets 0 iron, 1 copper, 2 tin, 3 silver, 4 lead, 5 quicksilver, 6 thaumium, 7 void;
+ * TC4 ItemNugget: nuggets 1 copper, 2 tin, 3 silver, 4 lead, 5 quicksilver, 6 thaumium, 7 void (0, iron, is replaced by the vanilla iron nugget);
  * native clusters 16 iron, 17 copper, 18 tin, 19 silver, 20 lead, 21 cinnabar, 31 gold.
  * Copper/tin/silver/lead show only when another mod provides the ingot (TC4 Config.foundXIngot).
  */
@@ -30,7 +30,6 @@ public class ItemNugget extends Item {
     @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister ir) {
         icon = new IIcon[64];
-        icon[0] = ir.registerIcon("thaumcraft4:nuggetiron");
         icon[16] = ir.registerIcon("thaumcraft4:clusteriron");
         icon[5] = ir.registerIcon("thaumcraft4:nuggetquicksilver");
         icon[21] = ir.registerIcon("thaumcraft4:clustercinnabar");
@@ -57,12 +56,12 @@ public class ItemNugget extends Item {
     }
 
     /** Every meta that exists; the creative tab hides missing metals, so the client bakes icons from this list. */
-    public static final int[] ALL = {0, 5, 21, 6, 7, 16, 31, 1, 17, 2, 18, 3, 19, 4, 20};
+    public static final int[] ALL = {5, 21, 6, 7, 16, 31, 1, 17, 2, 18, 3, 19, 4, 20};
 
     @Override
     public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
         if (!isInCreativeTab(tab)) return;
-        for (int m : new int[]{0, 5, 21, 6, 7, 16, 31}) items.add(new ItemStack(this, 1, m));
+        for (int m : new int[]{5, 21, 6, 7, 16, 31}) items.add(new ItemStack(this, 1, m));
         String[] metals = {"ingotCopper", "ingotTin", "ingotSilver", "ingotLead"};
         for (int i = 0; i < 4; i++) {
             if (found(metals[i])) {

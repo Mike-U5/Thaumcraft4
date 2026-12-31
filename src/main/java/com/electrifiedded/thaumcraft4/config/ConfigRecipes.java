@@ -479,7 +479,7 @@ public class ConfigRecipes {
       ConfigResearch.recipes
          .put(
             "TransIron",
-            ThaumcraftApi.addCrucibleRecipe("TRANSIRON", new ItemStack(ResearchStacks.item("itemNugget"), 3, 0), "nuggetIron", new AspectList().merge(Aspect.METAL, 2))
+            ThaumcraftApi.addCrucibleRecipe("TRANSIRON", new ItemStack(LegacyItems17.item("iron_nugget"), 3, 0), "nuggetIron", new AspectList().merge(Aspect.METAL, 2))
          );
       ConfigResearch.recipes
          .put(
@@ -3765,10 +3765,8 @@ public class ConfigRecipes {
    }
 
    private static void initializeNormalRecipes() {
-      TC4Recipes.shaped(new ItemStack(ResearchStacks.item("itemNugget"), 9, 0), new Object[]{"#", '#', LegacyItems17.item("iron_ingot")});
       TC4Recipes.shaped(new ItemStack(ResearchStacks.item("itemNugget"), 9, 6), new Object[]{"#", '#', new ItemStack(ResearchStacks.item("itemResource"), 1, 2)});
       TC4Recipes.shaped(new ItemStack(ResearchStacks.item("itemNugget"), 9, 7), new Object[]{"#", '#', new ItemStack(ResearchStacks.item("itemResource"), 1, 16)});
-      oreDictRecipe(new ItemStack(LegacyItems17.item("iron_ingot")), new Object[]{"###", "###", "###", '#', new ItemStack(ResearchStacks.item("itemNugget"), 1, 0)});
       oreDictRecipe(new ItemStack(ResearchStacks.item("itemResource"), 1, 2), new Object[]{"###", "###", "###", '#', new ItemStack(ResearchStacks.item("itemNugget"), 1, 6)});
       oreDictRecipe(new ItemStack(ResearchStacks.item("itemResource"), 1, 3), new Object[]{"###", "###", "###", '#', new ItemStack(ResearchStacks.item("itemNugget"), 1, 5)});
       TC4Recipes.shaped(new ItemStack(ResearchStacks.item("itemNugget"), 9, 5), new Object[]{"#", '#', new ItemStack(ResearchStacks.item("itemResource"), 1, 3)});
@@ -4044,14 +4042,14 @@ public class ConfigRecipes {
       TC4Recipes.smelting(new ItemStack(ResearchStacks.item("itemShard"), 1, 6), new ItemStack(ResearchStacks.item("itemResource"), 1, 14), 1.0F);
       TC4Recipes.smelting(new ItemStack(ResearchStacks.item("itemResource"), 1, 18), new ItemStack(LegacyItems17.item("gold_nugget")), 0.0F);
       ThaumcraftApi.addSmeltingBonus("oreGold", new ItemStack(LegacyItems17.item("gold_nugget"), 0, 0));
-      ThaumcraftApi.addSmeltingBonus("oreIron", new ItemStack(ResearchStacks.item("itemNugget"), 0, 0));
+      ThaumcraftApi.addSmeltingBonus("oreIron", new ItemStack(LegacyItems17.item("iron_nugget"), 0, 0));
       ThaumcraftApi.addSmeltingBonus("oreCinnabar", new ItemStack(ResearchStacks.item("itemNugget"), 0, 5));
       ThaumcraftApi.addSmeltingBonus("oreCopper", new ItemStack(ResearchStacks.item("itemNugget"), 0, 1));
       ThaumcraftApi.addSmeltingBonus("oreTin", new ItemStack(ResearchStacks.item("itemNugget"), 0, 2));
       ThaumcraftApi.addSmeltingBonus("oreSilver", new ItemStack(ResearchStacks.item("itemNugget"), 0, 3));
       ThaumcraftApi.addSmeltingBonus("oreLead", new ItemStack(ResearchStacks.item("itemNugget"), 0, 4));
       ThaumcraftApi.addSmeltingBonus(new ItemStack(ResearchStacks.item("itemNugget"), 1, 31), new ItemStack(LegacyItems17.item("gold_nugget"), 0, 0));
-      ThaumcraftApi.addSmeltingBonus(new ItemStack(ResearchStacks.item("itemNugget"), 1, 16), new ItemStack(ResearchStacks.item("itemNugget"), 0, 0));
+      ThaumcraftApi.addSmeltingBonus(new ItemStack(ResearchStacks.item("itemNugget"), 1, 16), new ItemStack(LegacyItems17.item("iron_nugget"), 0, 0));
       ThaumcraftApi.addSmeltingBonus(new ItemStack(ResearchStacks.item("itemNugget"), 1, 21), new ItemStack(ResearchStacks.item("itemNugget"), 0, 5));
       ThaumcraftApi.addSmeltingBonus(new ItemStack(ResearchStacks.item("itemNugget"), 1, 17), new ItemStack(ResearchStacks.item("itemNugget"), 0, 1));
       ThaumcraftApi.addSmeltingBonus(new ItemStack(ResearchStacks.item("itemNugget"), 1, 18), new ItemStack(ResearchStacks.item("itemNugget"), 0, 2));

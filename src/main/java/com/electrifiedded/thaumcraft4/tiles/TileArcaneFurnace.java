@@ -168,13 +168,15 @@ public class TileArcaneFurnace extends TileThaumcraft {
         spawn(new EntityItem(world, pos.getX() + lx, pos.getY() + 0.4F, pos.getZ() + lz, items), 0.03F, 0.13F);
         ItemStack bonus0 = ThaumcraftApi.getSmeltingBonus(source);
         if (bonus0 != null) {
-            ItemStack bonus = bonus0.copy();
+            int n = 0;
             if (bellows == 0) {
-                if (world.rand.nextInt(4) == 0) bonus.grow(1);
+                if (world.rand.nextInt(4) == 0) n++;
             } else {
-                for (int a = 0; a < bellows; a++) if (world.rand.nextFloat() < 0.44F) bonus.grow(1);
+                for (int a = 0; a < bellows; a++) if (world.rand.nextFloat() < 0.44F) n++;
             }
-            if (bonus.getCount() > 0) spawn(new EntityItem(world, pos.getX() + lx, pos.getY() + 0.4F, pos.getZ() + lz, bonus), 0.03F, 0.13F);
+            ItemStack bonus = bonus0.copy();
+            bonus.setCount(n);
+            if (n > 0) spawn(new EntityItem(world, pos.getX() + lx, pos.getY() + 0.4F, pos.getZ() + lz, bonus), 0.03F, 0.13F);
         }
         int count = items.getCount();
         float xp = FurnaceRecipes.instance().getSmeltingExperience(original);

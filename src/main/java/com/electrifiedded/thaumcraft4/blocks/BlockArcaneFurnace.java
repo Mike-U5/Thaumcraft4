@@ -316,10 +316,12 @@ public class BlockArcaneFurnace extends LegacyBlock {
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
         BlockPos pos = new BlockPos(x, y, z);
         if (meta(world, pos) != 0 || world.isRemote) return;
-        // TC4 loop incl. its quirk: in the middle/top rows the scan of a column stops at the centre column
+        // every part must still be there, except the open top centre (TC4 stopped the scan at the centre column and so missed
+        // the middle and top blocks south of it)
         for (int yy = -1; yy <= 1; yy++)
             for (int xx = -1; xx <= 1; xx++)
-                for (int zz = -1; zz <= 1 && ((yy != 1 && yy != 0) || zz != 0 || xx != 0); zz++) {
+                for (int zz = -1; zz <= 1; zz++) {
+                    if (yy == 1 && xx == 0 && zz == 0) continue;
                     if (world.getBlockState(pos.add(xx, yy, zz)).getBlock() != this) {
                         restoreBlocks(world, pos);
                         world.setBlockToAir(pos);

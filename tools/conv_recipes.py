@@ -53,6 +53,10 @@ sub(r'FurnaceRecipes\.instance\(\)\s*\.addSmeltingRecipe\(', 'TC4Recipes.smeltin
 sub(r'IRecipe rec = new ShapedOreRecipe\(res, params\);\s*CraftingManager\.getInstance\(\)\.getRecipeList\(\)\.add\(rec\);\s*return rec;', 'return TC4Recipes.shaped(res, params);', flags=re.S)
 sub(r'IRecipe rec = new ShapelessOreRecipe\(res, params\);\s*CraftingManager\.getInstance\(\)\.getRecipeList\(\)\.add\(rec\);\s*return rec;', 'return TC4Recipes.shapeless(res, params);', flags=re.S)
 sub(r'IRecipe rec = new ShapelessNBTOreRecipe\(res, params\);\s*CraftingManager\.getInstance\(\)\.getRecipeList\(\)\.add\(rec\);\s*return rec;', 'return TC4Recipes.shapelessNbt(res, params);', flags=re.S)
+# TC4 iron nugget (itemNugget meta 0) -> vanilla iron nugget; its ingot <-> nugget recipes exist in vanilla
+sub(r'\n[^\n]*ResearchStacks\.item\("itemNugget"\), 9, 0\)[^\n]*', '')
+sub(r'\n[^\n]*LegacyItems17\.item\("iron_ingot"\)\), new Object\[\]\{"###", "###", "###", \'#\', new ItemStack\(ResearchStacks\.item\("itemNugget"\), 1, 0\)\}[^\n]*', '')
+sub(r'ResearchStacks\.item\("itemNugget"\), (\d+), 0\)', r'LegacyItems17.item("iron_nugget"), \1, 0)', count_min=3)
 hdr = '''package com.electrifiedded.thaumcraft4.config;
 
 import com.electrifiedded.archaiclib.legacy.item.LegacyItems17;

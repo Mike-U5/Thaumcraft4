@@ -238,7 +238,7 @@ public class ConfigItems {
         OreDictionary.registerOre("gemAmber", new ItemStack(itemResource, 1, 6));
         String[] nug = {"Iron", "Copper", "Tin", "Silver", "Lead"};
         for (int i = 0; i < 5; i++) {
-            OreDictionary.registerOre("nugget" + nug[i], new ItemStack(itemNugget, 1, i));
+            if (i > 0) OreDictionary.registerOre("nugget" + nug[i], new ItemStack(itemNugget, 1, i)); // iron: vanilla nugget, registered by Forge
             OreDictionary.registerOre("cluster" + nug[i], new ItemStack(itemNugget, 1, 16 + i));
         }
         OreDictionary.registerOre("nuggetThaumium", new ItemStack(itemNugget, 1, 6));
